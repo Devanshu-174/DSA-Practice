@@ -1,0 +1,36 @@
+class Solution {
+  public:
+  void helper(vector<vector<int>>& maze,int r,int c,string path, vector<string> &ans){
+        int n=maze.size();
+        
+        if(r<0 || c<0 || r>n-1 || c>n-1 || maze[r][c]==0 || maze[r][c]==-1){
+            return;
+        }
+        
+        if(r==n-1 && c==n-1){
+            ans.push_back(path);
+            return;
+        }
+        
+        maze[r][c]=-1;//visit
+        
+        helper(maze,r+1,c,path+"D",ans);//down
+        helper(maze,r,c-1,path+"L",ans);//left
+        helper(maze,r,c+1,path+"R",ans);//right
+        helper(maze,r-1,c,path+"U",ans);//up
+        
+        maze[r][c]=1;  // unvisit   //bactracking
+      
+  }
+  
+    vector<string> ratInMaze(vector<vector<int>>& maze) {
+        int n=maze.size();
+        string path="";
+        vector<string> ans;
+        
+        helper(maze,0,0,path,ans);
+        
+        return ans;
+        
+    }
+};
